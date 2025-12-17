@@ -3,9 +3,18 @@ const Item = require('../models/Item');
 
 const getDashboardStats = async (req, res) => {
   try {
-    const { startDate, endDate } = req.query;
+    let { startDate, endDate } = req.query;
 
-    // Filter tanggal (Poin 6)
+    // Tambahkan Logika Fallback ini (Poin 5)
+    if (!startDate || !endDate) {
+      const today = new Date();
+      const lastMonth = new Date();
+      lastMonth.setMonth(today.getMonth() - 1);
+      
+      startDate = startDate || lastMonth.toISOString().split('T')[0];
+      endDate = endDate || today.toISOString().split('T')[0];
+    }
+
     const filter = {
       date: {
         [Op.between]: [startDate, endDate],
@@ -33,7 +42,6 @@ const getDashboardStats = async (req, res) => {
       order: [['date', 'ASC']],
     });
 
-    // 3. Ringkasan Data (Poin 7 - Nilai Tambah)
     const totalCount = await Item.count({ where: filter });
     const totalValue = await Item.sum('value', { where: filter });
 
