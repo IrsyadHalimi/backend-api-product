@@ -18,9 +18,10 @@ app.use(express.json());
 app.post('/api/sync', syncController.syncData);
 app.get('/api/sync/status', syncController.getLastSync);
 
-app.get('/api/items', itemController.getItems);
-app.put('/api/items/:id', itemController.updateItem);
-app.delete('/api/items/:id', itemController.deleteItem);
+app.get('/api/items', itemController.getItems);      // Read
+app.post('/api/items', itemController.createItem);    // Create Manual
+app.put('/api/items/:id', itemController.updateItem); // Update
+app.delete('/api/items/:id', itemController.deleteItem); // Delete
 
 app.get('/api/dashboard/stats', dashboardController.getDashboardStats);
 

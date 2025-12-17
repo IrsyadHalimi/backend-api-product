@@ -37,12 +37,22 @@ const getDashboardStats = async (req, res) => {
     const totalCount = await Item.count({ where: filter });
     const totalValue = await Item.sum('value', { where: filter });
 
+    const topCategory = categoryStats.length > 0 
+    ? categoryStats.reduce((prev, current) => (prev.total > current.total ? prev : current))
+    : null;
+
+    const latestData = await Item.findOne({
+    order: [['updatedAt', 'DESC']],
+    });
+
     return res.json({
       categoryStats,
       timelineStats,
       summary: {
         totalItems: totalCount,
         totalValue: totalValue || 0,
+        topCategory: topCategory ? topCategory.category : '-',
+        latestItem: latestData ? latestData.name : '-',
       },
     });
   } catch (error) {
