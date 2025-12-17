@@ -5,6 +5,7 @@ require('dotenv').config();
 const sequelize = require('./config/database');
 const syncController = require('./controllers/syncController');
 const itemController = require('./controllers/itemController');
+const dashboardController = require('./controllers/dashboardController');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -20,6 +21,8 @@ app.get('/api/sync/status', syncController.getLastSync);
 app.get('/api/items', itemController.getItems);
 app.put('/api/items/:id', itemController.updateItem);
 app.delete('/api/items/:id', itemController.deleteItem);
+
+app.get('/api/dashboard/stats', dashboardController.getDashboardStats);
 
 // Database Initialization
 const startServer = async () => {
