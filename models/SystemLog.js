@@ -12,7 +12,7 @@ const SystemLog = sequelize.define('SystemLog', {
   },
 }, {
   tableName: 'system_logs',
-  timestamps: false, // Kita tidak butuh createdAt/updatedAt otomatis untuk tabel log ini
+  timestamps: false,
 });
 
 module.exports = SystemLog;

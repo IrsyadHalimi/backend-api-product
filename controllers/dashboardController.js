@@ -5,7 +5,7 @@ const getDashboardStats = async (req, res) => {
   try {
     let { startDate, endDate } = req.query;
 
-    // Tambahkan Logika Fallback ini (Poin 5)
+    // Rentang 1 bulan terakhir secara default
     if (!startDate || !endDate) {
       const today = new Date();
       const lastMonth = new Date();
@@ -21,7 +21,7 @@ const getDashboardStats = async (req, res) => {
       },
     };
 
-    // 1. Agregasi untuk Pie Chart (Distribusi per Kategori)
+    // Agregasi untuk Pie Chart (Distribusi per Kategori)
     const categoryStats = await Item.findAll({
       where: filter,
       attributes: [
@@ -31,7 +31,7 @@ const getDashboardStats = async (req, res) => {
       group: ['category'],
     });
 
-    // 2. Agregasi untuk Column Chart (Total Nilai per Tanggal)
+    // Agregasi untuk Column Chart (Total Nilai per Tanggal)
     const timelineStats = await Item.findAll({
       where: filter,
       attributes: [

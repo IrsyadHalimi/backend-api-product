@@ -11,9 +11,9 @@ const syncData = async (req, res) => {
       return res.status(400).json({ message: 'No data found from Public API' });
     }
 
-    // Menggunakan Promise.all untuk performa
     const syncPromises = apiData.map((item) => {
       const randomDays = Math.floor(Math.random() * 30);
+      // date = tanggal representatif data (release/fetched date)
       const generatedDate = new Date();
       generatedDate.setDate(generatedDate.getDate() - randomDays);
 
@@ -47,6 +47,7 @@ const syncData = async (req, res) => {
   }
 };
 
+// Mengambil data last_sync
 const getLastSync = async (req, res) => {
   try {
     const log = await SystemLog.findByPk('last_sync_items');

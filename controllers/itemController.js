@@ -1,8 +1,8 @@
 const Item = require('../models/Item');
 
 /**
- * READ: Mengambil semua data (Poin 3)
- * Default sorting berdasarkan updatedAt DESC (Poin 3)
+ * READ: Mengambil semua data
+ * Default sorting berdasarkan updatedAt DESC
  */
 const getItems = async (req, res) => {
   try {
@@ -16,7 +16,7 @@ const getItems = async (req, res) => {
 };
 
 /**
- * CREATE: Input data manual (Poin 3)
+ * CREATE: Input data manual
  */
 const createItem = async (req, res) => {
   try {
@@ -39,7 +39,7 @@ const createItem = async (req, res) => {
 };
 
 /**
- * UPDATE: Edit data satuan (Poin 3)
+ * UPDATE: Edit data satuan
  */
 const updateItem = async (req, res) => {
   try {
@@ -67,7 +67,7 @@ const updateItem = async (req, res) => {
 };
 
 /**
- * DELETE: Menghapus data satuan (Poin 3)
+ * DELETE: Menghapus data satuan
  */
 const deleteItem = async (req, res) => {
   try {

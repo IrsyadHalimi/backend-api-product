@@ -11,7 +11,7 @@ describe('Dashboard Stats Controller Test', () => {
     jest.clearAllMocks();
   });
 
-  // --- TEST POIN 6: FILTER TANGGAL ---
+  // --- TEST FILTER TANGGAL ---
   test('Harus memfilter data berdasarkan range tanggal yang diberikan', async () => {
     const req = {
       query: { startDate: '2023-01-01', endDate: '2023-01-31' }
@@ -35,7 +35,7 @@ describe('Dashboard Stats Controller Test', () => {
     }));
   });
 
-  // --- TEST POIN 5: DEFAULT 1 BULAN ---
+  // --- TEST DEFAULT 1 BULAN ---
   test('Harus menggunakan default range 1 bulan jika startDate/endDate tidak dikirim', async () => {
     const req = { query: {} }; // Query kosong
     const res = { json: jest.fn(), status: jest.fn().mockReturnThis() };
@@ -56,7 +56,7 @@ describe('Dashboard Stats Controller Test', () => {
     expect(diffInMonths).toBe(1);
   });
 
-  // --- TEST POIN 5: AGREGASI ---
+  // --- TEST AGREGASI ---
   test('Harus mengembalikan struktur data untuk Pie dan Column chart', async () => {
     const req = { query: { startDate: '2023-01-01', endDate: '2023-01-31' } };
     const res = { json: jest.fn(), status: jest.fn().mockReturnThis() };
