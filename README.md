@@ -40,15 +40,15 @@ Field utama pada data item:
 ## Fitur API
 
 ### 1. Manajemen Data (CRUD)
-- `GET /items` → Ambil semua data (default sorting `updatedAt DESC`)
-- `POST /items` → Tambah data manual
-- `PUT /items/:id` → Update data
-- `DELETE /items/:id` → Hapus data
+- `GET /api/items` → Ambil semua data (default sorting `updatedAt DESC`)
+- `POST /api/items` → Tambah data manual
+- `PUT /api/items/:id` → Update data
+- `DELETE /api/items/:id` → Hapus data
 
 ---
 
 ### 2. Sinkronisasi Data (Sync)
-- `POST /sync/items`
+- `POST /api/sync`
 
 Fungsi sync:
 - Mengambil data terbaru dari API publik
@@ -56,12 +56,12 @@ Fungsi sync:
 - Mencegah duplikasi data
 - Mencatat waktu sinkronisasi terakhir
 
-- `GET /sync/items/last` → Ambil waktu sync terakhir
+- `GET /api/sync/status` → Ambil waktu sync terakhir
 
 ---
 
 ### 3. Dashboard Analitik
-- `GET /dashboard`
+- `GET /api/dashboard/stats`
 
 Menyediakan:
 - Distribusi data per kategori
