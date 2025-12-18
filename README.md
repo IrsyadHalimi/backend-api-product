@@ -4,6 +4,14 @@ Backend API ini dibuat menggunakan **Node.js, Express, dan Sequelize** untuk men
 
 ---
 
+## Teknologi yang Digunakan
+
+- Node.js
+- Express.js
+- Sequelize ORM
+- Axios (HTTP Client)
+- Database Relational (MySQL)
+
 ## Tujuan
 - Mengonsumsi API publik
 - Menyimpan data ke database secara terstruktur
